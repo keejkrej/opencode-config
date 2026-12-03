@@ -6,7 +6,7 @@ Portable config for [opencode](https://opencode.ai), mirrored into `~/.config/op
 
 | File | Purpose | Copy to |
 | --- | --- | --- |
-| `opencode.jsonc` | Models (Vercel AI Gateway: Kimi as the default model, DeepSeek for built-in `explore`/`general`/`compaction`/`title`/`summary`) and MCP servers (paper via local `paper mcp`; ambient over local HTTP; mobbin through `mcp-remote`, which owns the OAuth login; browse via local `browse mcp`) | `~/.config/opencode/opencode.jsonc` |
+| `opencode.jsonc` | Models (Vercel AI Gateway: Kimi as the default model, DeepSeek for built-in `explore`/`general`/`compaction`/`title`/`summary`) and MCP servers (paper via local `paper mcp`; ambient via local `ambient mcp`; mobbin through `mcp-remote`, which owns the OAuth login; browse via local `browse mcp`) | `~/.config/opencode/opencode.jsonc` |
 | `agents/build.md` | Primary `build` agent: Kimi orchestrator that plans, delegates and verifies; edits and shell are denied | `~/.config/opencode/agents/build.md` |
 | `agents/worker.md` | `worker` subagent: DeepSeek implementer that edits, runs commands/tests and reports back | `~/.config/opencode/agents/worker.md` |
 | `agents/reviewer.md` | `reviewer` subagent: an independent, read-only code reviewer with the same brief as the other agents' reviewers | `~/.config/opencode/agents/reviewer.md` |
@@ -25,6 +25,8 @@ linked, so re-run the installer after editing. Then sign in to Vercel AI Gateway
 
 The `paper` server runs the `paper` CLI that Paper Desktop installs into `~/.paper/bin`;
 add that directory to `PATH` (on Windows: `%USERPROFILE%\.paper\bin` in the user `Path`).
+The `ambient` server runs `ambient mcp` over stdio; keep Ambient Desktop (Rune) running and
+`ambient` on `PATH`.
 The `browse` server runs the `browse` CLI from `~/.local/bin`; keep that directory on `PATH`
 (on Windows: `%USERPROFILE%\.local\bin`) and install the browse extension in your Chrome-family browser.
 `mobbin` runs through [`mcp-remote`](https://github.com/geelen/mcp-remote). The first time opencode
@@ -49,8 +51,8 @@ accepting a worker's report.
 
 ## Ambient memory
 
-The `ambient` server is the MCP endpoint inside the running [Ambient](https://alexandria.so)
-desktop app (`http://127.0.0.1:8765/mcp`); its tools are unavailable when the app is closed.
+The `ambient` server is stdio via `ambient mcp` and requires [Ambient](https://alexandria.so)
+Desktop (Rune) running with `ambient` on `PATH`; its tools are unavailable when the app is closed.
 
 `AGENTS.md` holds the same "always check Ambient memory" block Ambient writes into
 Claude Code's `CLAUDE.md` and Codex's `AGENTS.md`. Ambient does not manage opencode,

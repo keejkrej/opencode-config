@@ -26,9 +26,8 @@
         "command": ["paper", "mcp"]
       },
       "ambient": {
-        "type": "remote",
-        "url": "http://127.0.0.1:8765/mcp",
-        "oauth": false
+        "type": "local",
+        "command": ["ambient", "mcp"]
       },
       "mobbin": {
         "type": "local",
